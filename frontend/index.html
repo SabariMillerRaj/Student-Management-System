@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Student register</h1>
+      <dl class="stats">
+        <div><dt>Students</dt><dd id="statStudents">0</dd></div>
+        <div><dt>Courses</dt><dd id="statCourses">0</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search by name, email or course" aria-label="Search students">
+      <button id="addBtn" class="btn primary">Add student</button>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Year</th>
+            <th>Phone</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden></p>
+    </div>
+  </main>
+
+  <!-- Add / edit form -->
+  <dialog id="formDialog">
+    <form id="form" novalidate>
+      <h2 id="formTitle">Add student</h2>
+      <input type="hidden" id="studentId">
+
+      <label>Full name
+        <input id="name" required autocomplete="off">
+      </label>
+      <label>Email
+        <input id="email" type="email" required autocomplete="off">
+      </label>
+      <label>Phone <span class="hint">optional</span>
+        <input id="phone" inputmode="tel" autocomplete="off">
+      </label>
+      <div class="two">
+        <label>Course
+          <input id="course" required list="courseList" autocomplete="off">
+          <datalist id="courseList">
+            <option>Computer Science</option>
+            <option>Electronics</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+            <option>Information Technology</option>
+          </datalist>
+        </label>
+        <label>Year
+          <select id="year">
+            <option value="1">1st year</option>
+            <option value="2">2nd year</option>
+            <option value="3">3rd year</option>
+            <option value="4">4th year</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="formError" class="form-error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save student</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation -->
+  <dialog id="deleteDialog">
+    <h2>Delete student</h2>
+    <p id="deleteText"></p>
+    <div class="actions">
+      <button type="button" id="deleteCancel" class="btn">Keep student</button>
+      <button type="button" id="deleteConfirm" class="btn danger">Delete student</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
